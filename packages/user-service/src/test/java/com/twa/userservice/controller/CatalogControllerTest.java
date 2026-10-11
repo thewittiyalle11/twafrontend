@@ -89,4 +89,13 @@ class CatalogControllerTest {
         assertThat(banners.get(1).has("subtitle")).isFalse();
         assertThat(banners.get(1).path("thumbnailUrl").asText()).isEqualTo("https://example.com/second-thumbnail.jpg");
     }
+
+    @Test
+    void listsTestimonialsPublicly() {
+        ResponseEntity<JsonNode> response = restTemplate.getForEntity("/api/testimonials", JsonNode.class);
+
+        assertThat(response.getStatusCode().value()).isEqualTo(200);
+        assertThat(response.getBody()).isNotNull();
+        assertThat(response.getBody().isArray()).isTrue();
+    }
 }
