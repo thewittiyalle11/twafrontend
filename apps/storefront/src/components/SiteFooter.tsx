@@ -27,7 +27,7 @@ export function SiteFooter() {
           </div>
           <div>
             <h4 className="text-sm font-semibold text-gray-900">Contact</h4>
-            <p className="mt-3 text-sm text-gray-600">hello@twafashion.in</p>
+            <p className="mt-3 text-sm text-gray-600">thewittyalley@gmail.com</p>
             <p className="text-sm text-gray-600">+91 98765 43210</p>
           </div>
         </div>

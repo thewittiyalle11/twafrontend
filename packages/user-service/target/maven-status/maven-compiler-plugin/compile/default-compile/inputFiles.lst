@@ -2,6 +2,7 @@
 /Users/kushagrapandya/Documents/Projects/twafrontend/packages/user-service/src/main/java/com/twa/userservice/service/CatalogService.java
 /Users/kushagrapandya/Documents/Projects/twafrontend/packages/user-service/src/main/java/com/twa/userservice/repository/ProductSearchRepositoryImpl.java
 /Users/kushagrapandya/Documents/Projects/twafrontend/packages/user-service/src/main/java/com/twa/userservice/controller/CatalogController.java
+/Users/kushagrapandya/Documents/Projects/twafrontend/packages/user-service/src/main/java/com/twa/userservice/model/SocialSetting.java
 /Users/kushagrapandya/Documents/Projects/twafrontend/packages/user-service/src/main/java/com/twa/userservice/service/TestimonialService.java
 /Users/kushagrapandya/Documents/Projects/twafrontend/packages/user-service/src/main/java/com/twa/userservice/model/Category.java
 /Users/kushagrapandya/Documents/Projects/twafrontend/packages/user-service/src/main/java/com/twa/userservice/model/ProductImage.java
@@ -9,6 +10,7 @@
 /Users/kushagrapandya/Documents/Projects/twafrontend/packages/user-service/src/main/java/com/twa/userservice/model/User.java
 /Users/kushagrapandya/Documents/Projects/twafrontend/packages/user-service/src/main/java/com/twa/userservice/repository/TestimonialRepository.java
 /Users/kushagrapandya/Documents/Projects/twafrontend/packages/user-service/src/main/java/com/twa/userservice/dto/PaginatedResponse.java
+/Users/kushagrapandya/Documents/Projects/twafrontend/packages/user-service/src/main/java/com/twa/userservice/dto/SocialSettingsResponse.java
 /Users/kushagrapandya/Documents/Projects/twafrontend/packages/user-service/src/main/java/com/twa/userservice/config/SecurityConfig.java
 /Users/kushagrapandya/Documents/Projects/twafrontend/packages/user-service/src/main/java/com/twa/userservice/model/Testimonial.java
 /Users/kushagrapandya/Documents/Projects/twafrontend/packages/user-service/src/main/java/com/twa/userservice/repository/BannerRepository.java
