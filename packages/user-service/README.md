@@ -19,5 +19,7 @@ API:
   - `category` accepts a category slug or ID; `sort` accepts `price_asc`, `price_desc`, `newest`, or `popular`
 - GET /api/products/{slug}
   - returns the active product matching the slug in the shared `Product` contract
+- GET /api/settings/social
+  - returns the most recently updated social settings matching the shared `SocialSettings` contract
 
-Product reads are public and use the `products`, `product_images`, `product_sizes`, and `categories` tables.
+Product reads are public and use the `products`, `product_images`, `product_sizes`, and `categories` tables. Social settings are read from `social_settings`.

@@ -98,4 +98,28 @@ class CatalogControllerTest {
         assertThat(response.getBody()).isNotNull();
         assertThat(response.getBody().isArray()).isTrue();
     }
+
+    @Test
+    void getsSocialSettingsPubliclyInSharedContractShape() {
+        jdbcTemplate.update("DELETE FROM social_settings WHERE id = ?", "social_settings_test");
+        jdbcTemplate.update(
+            "INSERT INTO social_settings (id, instagram_handle, instagram_url, facebook_url, twitter_url, updated_at) VALUES (?, ?, ?, ?, ?, ?)",
+            "social_settings_test",
+            "@twa.test",
+            "https://instagram.com/twa.test",
+            "https://facebook.com/twa.test",
+            null,
+            Timestamp.valueOf(LocalDateTime.of(2026, 10, 11, 0, 0))
+        );
+
+        ResponseEntity<JsonNode> response = restTemplate.getForEntity("/api/settings/social", JsonNode.class);
+
+        assertThat(response.getStatusCode().value()).isEqualTo(200);
+        JsonNode settings = response.getBody();
+        assertThat(settings).isNotNull();
+        assertThat(settings.path("instagramHandle").asText()).isEqualTo("@twa.test");
+        assertThat(settings.path("instagramUrl").asText()).isEqualTo("https://instagram.com/twa.test");
+        assertThat(settings.path("facebookUrl").asText()).isEqualTo("https://facebook.com/twa.test");
+        assertThat(settings.has("twitterUrl")).isFalse();
+    }
 }
