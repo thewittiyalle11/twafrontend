@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { HeroSlider } from '@/features/home/HeroSlider';
 import { CategoryGrid } from '@/features/home/CategoryGrid';
 import { ProductCard, ProductScroll } from '@/features/catalog/ProductCard';
@@ -18,35 +19,66 @@ export default function HomePage() {
   const socialQuery = useSocialSettings();
 
   return (
-    <div className="space-y-16 pb-16">
+    <div className="space-y-16 pb-20 md:space-y-24 md:pb-24">
       {bannersQuery.data && <HeroSlider banners={bannersQuery.data} />}
 
-      <section className="container-page space-y-6">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-sm uppercase tracking-[0.3em] text-brand-700">Collections</p>
-            <h2 className="section-title">Shop by category</h2>
+      <section className="bg-brand-50/70 py-14 md:py-20" aria-labelledby="collections-title">
+        <div className="container-page space-y-8">
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-brand-700">
+                Made for your every day
+              </p>
+              <h2 id="collections-title" className="section-title mt-2">
+                Shop by category
+              </h2>
+              <p className="mt-3 max-w-xl text-base leading-7 text-gray-600">
+                Thoughtfully picked styles for every part of your wardrobe.
+              </p>
+            </div>
+            <Link
+              href="/products"
+              className="group inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-brand-800 transition hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-4 md:self-auto"
+            >
+              View all products
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+              />
+            </Link>
           </div>
-          <Link href="/products" className="btn-secondary text-sm">
-            View all products
-          </Link>
-        </div>
 
-        {categoriesQuery.data ? (
-          <CategoryGrid categories={categoriesQuery.data} />
-        ) : (
-          <div className="h-48 rounded-3xl bg-gray-100" />
-        )}
+          {categoriesQuery.data ? (
+            <CategoryGrid categories={categoriesQuery.data} />
+          ) : (
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6" aria-hidden="true">
+              {[...Array(6)].map((_, index) => (
+                <div key={index} className="aspect-[3/4] animate-pulse rounded-lg bg-white/70" />
+              ))}
+            </div>
+          )}
+        </div>
       </section>
 
-      <section className="container-page space-y-6">
-        <div className="flex items-center justify-between">
+      <section className="container-page space-y-7" aria-labelledby="new-arrivals-title">
+        <div className="flex flex-col gap-4 border-b border-gray-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm uppercase tracking-[0.3em] text-brand-700">New Arrivals</p>
-            <h2 className="section-title">Fresh drops for you</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-brand-700">
+              Just landed
+            </p>
+            <h2 id="new-arrivals-title" className="section-title mt-2">
+              Fresh drops for you
+            </h2>
           </div>
-          <Link href="/products?tag=new-arrival" className="text-sm font-medium text-brand-700 hover:text-brand-800">
-            See all
+          <Link
+            href="/products?tag=new-arrival"
+            className="group inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-brand-800 transition hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-4 sm:self-auto"
+          >
+            See all arrivals
+            <ArrowRight
+              aria-hidden="true"
+              className="h-4 w-4 transition-transform group-hover:translate-x-1"
+            />
           </Link>
         </div>
 
@@ -57,14 +89,64 @@ export default function HomePage() {
         )}
       </section>
 
-      <section className="container-page space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-sm uppercase tracking-[0.3em] text-brand-700">Best Sellers</p>
-            <h2 className="section-title">Loved by our customers</h2>
+      <section className="bg-brand-900 py-14 md:py-16" aria-labelledby="season-picks-title">
+        <div className="container-page space-y-7">
+          <div className="flex flex-col gap-4 border-b border-white/20 pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-brand-200">
+                The season’s edit
+              </p>
+              <h2 id="season-picks-title" className="section-title mt-2 text-white">
+                Pieces to make a moment of
+              </h2>
+            </div>
+            <Link
+              href="/products?tag=season-top-pick"
+              className="group inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-white transition hover:text-brand-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-brand-900 sm:self-auto"
+            >
+              Explore the edit
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+              />
+            </Link>
           </div>
-          <Link href="/products?tag=best-seller" className="text-sm font-medium text-brand-700 hover:text-brand-800">
+
+          {seasonPicksQuery.data ? (
+            <ProductScroll products={seasonPicksQuery.data.data} />
+          ) : (
+            <div className="flex gap-4 overflow-hidden" aria-hidden="true">
+              {[...Array(4)].map((_, index) => (
+                <div key={index} className="w-56 flex-shrink-0 md:w-64">
+                  <div className="aspect-[3/4] animate-pulse rounded-lg bg-white/10" />
+                  <div className="mt-3 h-4 w-3/4 animate-pulse rounded bg-white/10" />
+                  <div className="mt-2 h-4 w-1/3 animate-pulse rounded bg-white/10" />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="container-page space-y-7" aria-labelledby="best-sellers-title">
+        <div className="flex flex-col gap-4 border-b border-gray-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-brand-700">
+              The favourites
+            </p>
+            <h2 id="best-sellers-title" className="section-title mt-2">
+              Loved by our customers
+            </h2>
+          </div>
+          <Link
+            href="/products?tag=best-seller"
+            className="group inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-brand-800 transition hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-4 sm:self-auto"
+          >
             Browse best sellers
+            <ArrowRight
+              aria-hidden="true"
+              className="h-4 w-4 transition-transform group-hover:translate-x-1"
+            />
           </Link>
         </div>
 
@@ -77,22 +159,38 @@ export default function HomePage() {
         ) : (
           <div className="grid gap-6 md:grid-cols-3">
             {[...Array(3)].map((_, index) => (
-              <div key={index} className="h-72 rounded-3xl bg-gray-100" />
+              <div
+                key={index}
+                className="overflow-hidden rounded-lg border border-gray-100 bg-white"
+                aria-hidden="true"
+              >
+                <div className="aspect-[3/4] animate-pulse bg-gray-100" />
+                <div className="space-y-3 p-4">
+                  <div className="h-4 w-3/4 animate-pulse rounded bg-gray-100" />
+                  <div className="h-4 w-1/3 animate-pulse rounded bg-gray-100" />
+                </div>
+              </div>
             ))}
           </div>
         )}
       </section>
 
-      <section className="container-page space-y-6">
-        <div>
-          <p className="text-sm uppercase tracking-[0.3em] text-brand-700">Testimonials</p>
-          <h2 className="section-title">What our customers say</h2>
+      <section className="bg-brand-50/70 py-14 md:py-16" aria-labelledby="testimonials-title">
+        <div className="container-page space-y-7">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-brand-700">
+              Notes from our community
+            </p>
+            <h2 id="testimonials-title" className="section-title mt-2">
+              What our customers say
+            </h2>
+          </div>
+          {testimonialsQuery.data ? (
+            <TestimonialsCarousel testimonials={testimonialsQuery.data} />
+          ) : (
+            <div className="h-72 rounded-lg bg-white/80" />
+          )}
         </div>
-        {testimonialsQuery.data ? (
-          <TestimonialsCarousel testimonials={testimonialsQuery.data} />
-        ) : (
-          <div className="h-72 rounded-3xl bg-gray-100" />
-        )}
       </section>
 
       {socialQuery.data && <InstagramShortcut social={socialQuery.data} />}
