@@ -1,7 +1,7 @@
 {
   "name": "twa-fashion-ecommerce",
   "private": true,
-  "packageManager": "pnpm@12.9.1",
+  "packageManager": "pnpm@11.22.0",
   "scripts": {
     "dev": "pnpm --parallel -r dev",
     "dev:storefront": "pnpm --filter @twa/storefront dev",
