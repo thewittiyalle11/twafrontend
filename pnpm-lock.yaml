@@ -14,6 +14,9 @@ importers:
       mvn:
         specifier: ^3.5.0
         version: 3.5.0
+      next:
+        specifier: ^14.2.18
+        version: 14.2.35(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       pnpm:
         specifier: ^11.22.0
         version: 11.22.0
