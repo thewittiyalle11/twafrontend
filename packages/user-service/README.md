@@ -10,6 +10,9 @@ mvn package
 java -jar target/user-service-0.1.0.jar
 ```
 
+For Vercel, use the repository root as the build context and `Dockerfile.vercel`
+as the Dockerfile. The container listens on `PORT` (defaulting to 80).
+
 API:
 - POST /api/users/register
   - payload: { "name":"...","email":"...","password":"...","phone":"..." }
