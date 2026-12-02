@@ -31,7 +31,8 @@ This launches the storefront on `http://localhost:3001`.
 The storefront loads environment variables from `apps/storefront/.env.local`. Start from the checked-in template at `apps/storefront/.env.example`; `.env.local` is ignored by Git.
 
 - `NEXT_PUBLIC_USE_MOCK_API=true` enables the local MSW mock API. Set it to `false` to send requests to the real API.
-- `NEXT_PUBLIC_API_BASE_URL` is the API base URL used when mocks are disabled. For local development, the user service is mounted at `http://localhost:8081/api`.
+- `NEXT_PUBLIC_API_BASE_URL` is the API base URL used when mocks are disabled. For local development, the user service is mounted at `http://localhost:8081/api`; in production, use the service's `https://` URL.
+- The user-service's `CORS_ALLOWED_ORIGINS` must include the storefront's exact origin (for example, `https://your-storefront.vercel.app`, without a path). Separate multiple origins with commas.
 
 These `NEXT_PUBLIC_` values are bundled for browser use and must not contain secrets. Restart the storefront after changing them. The mock service worker file is served from `apps/storefront/public/mockServiceWorker.js`.
 
