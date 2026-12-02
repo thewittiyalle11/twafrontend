@@ -10,10 +10,10 @@ mvn package
 java -jar target/user-service-0.1.0.jar
 ```
 
-For Vercel, set the project's Root Directory to the repository root.
-`vercel.json` configures the `user-service` container to build from
-`Dockerfile.vercel` and routes requests to it. The container listens on `PORT`
-(defaulting to 80).
+For Vercel, set the project's Root Directory to `packages/user-service`.
+This directory's `vercel.json` builds the container from `Dockerfile.vercel`
+and routes requests to the service. The container listens on `PORT` (defaulting
+to 80).
 
 API:
 - POST /api/users/register
