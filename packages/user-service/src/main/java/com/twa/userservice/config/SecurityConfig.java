@@ -14,42 +14,42 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.util.Arrays;
 import java.util.List;
 
-// @Configuration
-// public class SecurityConfig {
-//     @Bean
-//     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-//         http
-//             .csrf(csrf -> csrf.disable())
-//             .cors(Customizer.withDefaults())
-//             .authorizeHttpRequests(auth -> auth
-//                 .requestMatchers("/api/users/register").permitAll()
-//                 .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/{slug}").permitAll()
-//                 .requestMatchers(HttpMethod.GET, "/api/categories", "/api/banners", "/api/testimonials", "/api/settings/social").permitAll()
-//                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-//                 .requestMatchers("/error").permitAll()
-//                 .anyRequest().authenticated()
-//             )
-//             .httpBasic(Customizer.withDefaults());
-//         return http.build();
-//     }
+@Configuration
+public class SecurityConfig {
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+            .csrf(csrf -> csrf.disable())
+            .cors(Customizer.withDefaults())
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/api/users/register").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/{slug}").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/categories", "/api/banners", "/api/testimonials", "/api/settings/social").permitAll()
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                .requestMatchers("/error").permitAll()
+                .anyRequest().authenticated()
+            )
+            .httpBasic(Customizer.withDefaults());
+        return http.build();
+    }
 
-//     @Bean
-//     public CorsConfigurationSource corsConfigurationSource(
-//             @Value("${app.cors.allowed-origins}") String allowedOrigins) {
-//         // List<String> origins = Arrays.stream(allowedOrigins.split(","))
-//         //     .map(String::trim)
-//         //     .toList();
-//         // if (origins.stream().anyMatch(String::isBlank)) {
-//         //     throw new IllegalArgumentException("CORS_ALLOWED_ORIGINS must contain comma-separated origins.");
-//         // }
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource(
+            @Value("${app.cors.allowed-origins}") String allowedOrigins) {
+        // List<String> origins = Arrays.stream(allowedOrigins.split(","))
+        //     .map(String::trim)
+        //     .toList();
+        // if (origins.stream().anyMatch(String::isBlank)) {
+        //     throw new IllegalArgumentException("CORS_ALLOWED_ORIGINS must contain comma-separated origins.");
+        // }
 
-//         CorsConfiguration config = new CorsConfiguration();
-//         config.setAllowedOrigins(List.of("http://localhost:3001","https://twafrontend-one.vercel.app"));
-//         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-//         config.setAllowedHeaders(List.of("*"));
-//         config.setAllowCredentials(true);
-//         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-//         source.registerCorsConfiguration("/api/**", config);
-//         return source;
-//     }
-// }
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOrigins(List.of("*"));
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+        config.setAllowedHeaders(List.of("*"));
+        config.setAllowCredentials(true);
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/api/**", config);
+        return source;
+    }
+}
