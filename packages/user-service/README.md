@@ -15,6 +15,12 @@ This directory's `vercel.json` builds the container from `Dockerfile.vercel`
 and routes requests to the service. The container listens on `PORT` (defaulting
 to 80).
 
+Configure these environment variables in the Vercel project before deploying:
+
+- `SPRING_DATASOURCE_URL` — JDBC URL for the production MySQL database
+- `SPRING_DATASOURCE_USERNAME` — database username
+- `SPRING_DATASOURCE_PASSWORD` — database password
+
 API:
 - POST /api/users/register
   - payload: { "name":"...","email":"...","password":"...","phone":"..." }
