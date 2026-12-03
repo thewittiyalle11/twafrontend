@@ -1,0 +1,18 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start Storefront",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"--filter",
+				"@twa/storefront",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
