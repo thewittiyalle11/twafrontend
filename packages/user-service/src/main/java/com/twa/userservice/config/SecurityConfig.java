@@ -25,6 +25,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/users/register").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/{slug}").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/categories", "/api/banners", "/api/testimonials", "/api/settings/social").permitAll()
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/error").permitAll()
                 .anyRequest().authenticated()
             )
